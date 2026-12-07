@@ -1,0 +1,12 @@
+# Static site, no build step. Everything in the repo root is published.
+[build]
+  publish = "."
+
+# The page has <meta name="robots" content="noindex">, but that doesn't cover the PDF
+# or images, so ask search engines not to index anything on this site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

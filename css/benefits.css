@@ -1,0 +1,838 @@
+/* ── Benefits guide — components that extend the candidate portal's site.css ──
+   Everything here reuses the portal's design tokens (colors, radius, shadow, type)
+   so the page matches the portal. Only add new rules here; leave site.css alone so it
+   can be re-synced with the portal. */
+
+/* ── Hero extras ── */
+.page-benefits .hero-centered .hero-inner {
+  max-width: 64rem;
+}
+
+.hero-actions,
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+/* Secondary pill button: same shape/shadow as .btn, white fill */
+.btn.btn-secondary {
+  background: #fff;
+  color: var(--brand-primary) !important;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.btn.btn-secondary:hover {
+  background: var(--brand-blue-pale);
+}
+
+/* ── At a glance ── */
+.glance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.page-benefits .card.glance-card {
+  padding: 1.4rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+}
+
+.glance-value {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--brand-primary);
+}
+
+.glance-label {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--body-text);
+}
+
+/* ── Section copy ── */
+.page-benefits .section-intro {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  max-width: 46rem;
+}
+
+.page-benefits .prep-grid {
+  margin-top: 2.5rem;
+}
+
+.page-benefits .prep-step .rich-body strong {
+  color: var(--text);
+}
+
+/* ── More benefits ── */
+.benefit-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  align-items: stretch;
+}
+
+.page-benefits .card.benefit-group {
+  padding: 1.75rem 2rem;
+}
+
+.benefit-group h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #151F26;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--brand-blue-pale);
+}
+
+.benefit-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.benefit-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--body-text);
+}
+
+.benefit-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+}
+
+.benefit-list strong { color: var(--text); font-weight: 600; }
+
+/* ── Contact ── */
+.page-benefits section#contact .section-intro {
+  white-space: normal;
+  max-width: 40rem;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 720px) {
+
+  .benefit-groups { grid-template-columns: 1fr; }
+  .page-benefits .card.benefit-group { padding: 1.5rem; }
+  .hero-actions .btn,
+  .contact-actions .btn { width: 100%; justify-content: center; }
+  .hero-actions,
+  .contact-actions { width: 100%; max-width: 22rem; margin: 0 auto; }
+  .page-benefits .section-intro { text-align: left; }
+}
+
+/* Three cards don't split evenly into two columns, so stack them on phones/tablets */
+@media (max-width: 720px) {
+  .glance-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+  .page-benefits .card.glance-card { padding: 1.1rem 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Time off, photo sliders, and employee resource communities
+   ═══════════════════════════════════════════════════════════════ */
+/* ── Time off ── */
+.timeoff-grid {
+  margin-top: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  align-items: stretch;
+}
+
+.page-benefits .card.timeoff-card {
+  height: 100%;
+}
+
+.timeoff-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0.9rem;
+  border-radius: 14px;
+  background: var(--brand-blue-pale);
+  color: var(--brand-primary);
+}
+
+.timeoff-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Body copy in these cards is shorter than the portal default, so match the page's 1rem rhythm */
+.timeoff-card .tip-body p {
+  line-height: 1.5;
+}
+
+/* ── Photo slider ── */
+.carousel {
+  margin-top: 2.5rem;
+}
+
+.carousel-track {
+  --carousel-gap: 1.25rem;
+  position: relative; /* slide offsets are measured from the track */
+  display: flex;
+  gap: var(--carousel-gap);
+  list-style: none;
+  padding: 4px 2px 14px;
+  margin: 0 -2px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-track::-webkit-scrollbar { display: none; }
+
+.carousel-track:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.carousel-slide {
+  flex: 0 0 calc((100% - var(--carousel-gap)) / 2);
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.slide-figure { margin: 0; }
+
+.slide-media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.slide-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Shown only when no photo file could be loaded for this slot */
+.slide-empty {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: var(--brand-navy);
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.slide-empty svg {
+  width: 34px;
+  height: 34px;
+}
+
+.slide-media.is-empty .slide-empty { display: flex; }
+.slide-media.is-empty img { display: none; }
+
+.slide-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Slider controls (only shown when JS is running) */
+.carousel-controls {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.js .carousel-controls { display: flex; }
+.carousel.is-static .carousel-controls { display: none; }
+
+.carousel-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #151F26;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(17, 48, 83, 0.2);
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.carousel-btn svg { width: 20px; height: 20px; }
+
+.carousel-btn:hover:not(:disabled) {
+  background: #2586fc;
+  color: #fff;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.carousel-btn:focus-visible,
+.carousel-dot:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carousel-dot {
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(17, 48, 83, 0.25);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.carousel-dot:hover { background: rgba(17, 48, 83, 0.45); }
+
+.carousel-dot[aria-current="true"] {
+  width: 26px;
+  background: var(--brand-primary);
+}
+
+/* ── Spotlight stories ──
+   Reuses the photo slider's track and controls. Each slide is a card with a large portrait
+   photo on one side and the quote on the other. The next card peeks in at the edge so it's
+   clear the row scrolls. */
+.story-carousel .carousel-slide { flex-basis: 88%; display: flex; }
+
+.page-benefits .card.story-card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* The photo fills its half of the card. Reuses the slider's photo slot, so the same
+   file-name fallback and "Photo coming soon" placeholder apply. */
+.story-photo {
+  aspect-ratio: auto;
+  min-height: 21rem;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.story-body {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 2rem 1.75rem;
+}
+
+.story-mark {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 0.75rem;
+  color: var(--brand-primary);
+  opacity: 0.85;
+}
+
+.story-quote {
+  margin: 0 0 1.5rem;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: #151F26;
+}
+
+.story-person {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+  margin-top: auto;
+}
+
+.story-name { font-weight: 700; color: #151F26; }
+.story-role { font-size: 0.95rem; color: var(--brand-slate); }
+
+/* Until a real story is added */
+.story-card.is-placeholder .story-quote { color: var(--brand-slate); font-style: italic; }
+.story-card.is-placeholder .story-name,
+.story-card.is-placeholder .story-role { color: var(--brand-slate); font-weight: 500; }
+
+@media (max-width: 720px) {
+  /* Photo on top, quote below */
+  .page-benefits .card.story-card { grid-template-columns: minmax(0, 1fr); }
+  .story-photo { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+  .story-body { padding: 1.5rem; }
+}
+
+/* ── Employee resource communities ──
+   Logo, name and description float directly on the page background (no card). */
+.erc-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* centers the short last row */
+  gap: 3.25rem 2.5rem;
+  margin-top: 3.5rem;
+}
+
+.erc-item {
+  flex: 0 1 calc((100% - 5rem) / 3);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.erc-logo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  margin-bottom: 0.75rem;
+}
+
+.erc-item h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #151F26;
+  margin-bottom: 0.5rem;
+}
+
+.erc-item p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--body-text);
+  max-width: 21rem;
+}
+
+.erc-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .erc-grid { gap: 3rem 2rem; }
+  .erc-item { flex-basis: calc((100% - 2rem) / 2); }
+}
+
+@media (max-width: 720px) {
+  /* One photo at a time, with a peek of the next so it's clear you can swipe */
+  .carousel-slide { flex-basis: 86%; }
+  .erc-item { flex-basis: 100%; }
+  .erc-logo { max-width: 200px; }
+  .erc-cta .btn { width: 100%; max-width: 22rem; justify-content: center; }
+  .carousel-btn { width: 40px; height: 40px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Coverage (medical, dental, vision)
+   ═══════════════════════════════════════════════════════════════ */
+
+.page-benefits .card.coverage-card {
+  padding: 2.25rem 2.5rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.coverage-card > h3:first-of-type {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #151F26;
+  margin-bottom: 0.25rem;
+}
+
+/* Dental and vision sit side by side under medical */
+.coverage-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.page-benefits .card.coverage-compact { padding: 1.75rem 2rem; }
+.coverage-compact > h3:first-of-type { font-size: 1.5rem; }
+.coverage-compact .plan-pills { margin-bottom: 1rem; }
+.coverage-compact .coverage-note { margin-top: auto; }
+
+.coverage-lead {
+  color: var(--body-text);
+  margin-bottom: 1.25rem;
+}
+
+/* Plan names as pills, in the portal's blue */
+.plan-pills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.plan-pills li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--brand-blue-pale);
+  border: 1px solid var(--brand-blue-light);
+  color: var(--brand-navy);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pill-note {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--brand-slate);
+}
+
+.coverage-subhead {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-slate);
+  margin-bottom: 0.6rem;
+}
+
+.coverage-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.coverage-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--body-text);
+}
+
+.coverage-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+}
+
+.coverage-note {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.coverage-note + .coverage-note { margin-top: 0.75rem; }
+
+/* ═══════════════════════════════════════════════════════════════
+   Table of contents + content panes
+   Sticky list of categories on the left; the chosen category's content slides in on the right.
+   ═══════════════════════════════════════════════════════════════ */
+
+.explorer {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+  margin-bottom: 6rem;
+}
+
+/* ── Table of contents (static on the left while you scroll) ── */
+.toc {
+  position: sticky;
+  top: 1.5rem;
+}
+
+/* Back to the home view. Only appears once a category is open; it holds its space so the list doesn't jump. */
+.toc-home {
+  display: inline-block;
+  margin: 0 0 0.5rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.toc-home:hover { text-decoration: underline; }
+.is-home .toc-home { visibility: hidden; }
+
+.toc-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.toc-link {
+  display: block;
+  padding: 0.7rem 0.95rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #212121;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.toc-link:hover {
+  color: var(--brand-primary);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.toc-link[aria-selected="true"] {
+  background: #fff;
+  color: var(--brand-primary);
+  box-shadow: var(--shadow);
+}
+
+.toc-link:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* ── Panes ── */
+.panes {
+  /* Room for card shadows while the slide-in animation is clipped at the sides */
+  margin: 0 -1rem;
+  padding: 0 1rem 1rem;
+  overflow-x: clip;
+  min-height: 34rem;
+}
+
+.js .pane[hidden] { display: none; }
+
+.js .pane.is-entering {
+  animation: pane-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pane-in {
+  from { opacity: 0; transform: translateX(36px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Pane headings read left-aligned next to the table of contents */
+.pane > h2 {
+  font-size: clamp(1.75rem, 4.5vw, 2.25rem);
+  font-weight: 600;
+  color: #151F26;
+  margin-bottom: 1rem;
+}
+
+/* Sub-sections inside a pane (e.g. Global Impact Day and ERCs under Community) */
+.pane-sub {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #151F26;
+  margin: 3.5rem 0 0.75rem;
+}
+
+.pane-sub + .benefit-groups { margin-top: 0; }
+.pane > .coverage-card { margin-top: 2rem; }
+
+.page-benefits .pane .section-intro {
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+  max-width: 42rem;
+}
+
+/* Pane contents were laid out for a full-width page, so tune them for the narrower pane */
+.pane .prep-grid { grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; margin-top: 2rem; }
+.pane .timeoff-grid { grid-template-columns: 1fr 1fr; margin-top: 2rem; }
+.pane .benefit-groups,
+.pane .carousel,
+.pane .erc-grid { margin-top: 2rem; }
+.pane .erc-grid { gap: 2.75rem 2rem; }
+.pane .erc-item { flex-basis: calc((100% - 4rem) / 3); }
+.pane .erc-cta { justify-content: flex-start; }
+
+/* ── Tablet and phone: the table of contents becomes a sticky strip across the top ── */
+@media (max-width: 900px) {
+  .explorer {
+    /* minmax(0, …) stops the wide, scrollable table-of-contents strip from stretching the column */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .toc {
+    top: 0;
+    z-index: 50;
+    margin: 0 -1.25rem;
+    padding: 0.6rem 1.25rem;
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .toc-list {
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .toc-list::-webkit-scrollbar { display: none; }
+
+  .toc {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .toc-list { flex: 1; min-width: 0; }
+
+  .toc-home {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0.5rem 0.6rem;
+    white-space: nowrap;
+  }
+
+  .is-home .toc-home { display: none; }
+
+  .toc-link {
+    flex: 0 0 auto;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .toc-link[aria-selected="true"] {
+    background: #2586fc;
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .panes { min-height: 0; }
+  .pane .prep-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .pane .timeoff-grid { grid-template-columns: 1fr; }
+  .pane .erc-item { flex-basis: 100%; }
+  .coverage-duo { grid-template-columns: 1fr; }
+  .page-benefits .card.coverage-card,
+  .page-benefits .card.coverage-compact { padding: 1.5rem; }
+  .pane .erc-cta { justify-content: center; }
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .pane .erc-item { flex-basis: calc((100% - 2rem) / 2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .pane.is-entering { animation: none; }
+  .toc-link { transition: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Open layout
+   Inside the panes, content sits directly on the page: no boxes and no divider lines, just
+   space between sections. Spotlight story cards stay as white cards so the quotes are easy
+   to read.
+   ═══════════════════════════════════════════════════════════════ */
+.page-benefits .pane .card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.page-benefits .pane .card.story-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* More room between sections now that there are no card edges */
+.pane .coverage-duo { gap: 2.5rem; margin-top: 2.5rem; }
+.pane .benefit-groups { gap: 2.5rem; }
+.pane .timeoff-grid { gap: 2.5rem; }
+.pane > .coverage-card { margin-top: 2.25rem; }
+
+/* Time-off items were centered inside cards; left-align them to match the rest */
+.page-benefits .pane .card.timeoff-card {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.page-benefits .pane .timeoff-card h3,
+.page-benefits .pane .timeoff-card .tip-body,
+.page-benefits .pane .timeoff-card .tip-body p {
+  text-align: left;
+}
+
+/* The benefit group titles no longer need an underline */
+.pane .benefit-group h3 {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .pane .coverage-duo,
+  .pane .benefit-groups,
+  .pane .timeoff-grid { gap: 2rem; }
+}

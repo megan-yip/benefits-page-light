@@ -1,0 +1,11 @@
+/* ── Light theme ──
+   Same page, with the soft white gradient photo as the backdrop. Everything else (text,
+   cards, buttons) keeps the default light styling from benefits.css. */
+
+body.theme-light { background-color: #dce8ff; }
+
+/* Fixed, viewport-sized layer (see body::before in site.css) so the image stays put and
+   covers the screen however tall the page gets, including on mobile. */
+body.theme-light::before {
+  background: #dce8ff url("../images/backgrounds/white-gradient.jpg") center / cover no-repeat;
+}
